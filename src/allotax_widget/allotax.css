@@ -1,0 +1,72 @@
+/* Allotaxonograph. Override the --ax-* variables on .allotax to restyle it. */
+.allotax {
+  --ax-ink: #303B49;
+  --ax-muted: #636670;
+  --ax-hair: #D6D1CA;
+  --ax-page: #F5F1EB;
+  --ax-one: #895E3B;      /* system 1 */
+  --ax-two: #546C7F;      /* system 2 */
+  --ax-mark: #CE9A43;     /* the selection */
+  --ax-focus: #587571;
+  --ax-serif: Georgia, serif;
+  --ax-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ax-body: system-ui, sans-serif;
+  margin: 0.4rem 0;
+  padding: 0.85rem 0 0.75rem;
+  border-top: 1px solid var(--ax-hair);
+  border-bottom: 1px solid var(--ax-hair);
+  color: var(--ax-ink);
+  font: 14px/1.45 var(--ax-body);
+}
+.allotax :focus-visible { outline: 2px solid var(--ax-focus); outline-offset: 2px; }
+.allotax .mi { font-family: var(--ax-serif); font-style: italic; }
+.allotax sub, .allotax sup { font-family: var(--ax-serif); font-style: italic; font-size: 0.72em; }
+
+.ax-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.8rem; }
+.ax-dial { display: grid; grid-template-columns: max-content 11rem 2.4rem; gap: 0.7rem; align-items: center; }
+.ax-dial .mi, .ax-total .mi { font-size: 1.15rem; }
+.ax-range { width: 100%; min-width: 0; margin: 0; accent-color: var(--ax-ink); }
+.ax-value { font-family: var(--ax-mono); font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; }
+.ax-pills { display: flex; flex-wrap: wrap; }
+.ax-pills button {
+  font: inherit; font-variant: small-caps; letter-spacing: 0.05em; color: var(--ax-muted);
+  background: none; border: 0; border-bottom: 1px solid var(--ax-hair); padding: 0.1rem 0.7rem 0.2rem; cursor: pointer;
+}
+.ax-pills button[aria-pressed="true"] { color: var(--ax-ink); box-shadow: inset 0 -2px 0 var(--ax-mark); }
+.ax-total { margin-left: auto; font-family: var(--ax-mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ax-body { display: flex; flex-wrap: wrap; gap: 0.8rem 28px; align-items: flex-start; margin-top: 0.7rem; }
+.ax-stage { position: relative; flex: none; }
+.ax-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.allotax .ax-overlay { position: absolute; inset: 0; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.allotax .ax-overlay:focus:not(:focus-visible) { outline: none; }
+.ax-side { flex: none; }
+.ax-balance { margin-top: 0.5rem; }
+.ax-readout { min-height: 1.4em; margin: 0.5rem 0 0; color: var(--ax-muted); font-size: 0.8rem; text-wrap: pretty; }
+
+.allotax svg { display: block; width: 100%; margin: 0 auto; overflow: visible; }
+.allotax svg text { font-family: var(--ax-mono); font-variant-numeric: tabular-nums; fill: currentColor; font-size: 9.5px; }
+.allotax svg .note { fill: var(--ax-muted); font-size: 9px; }
+.allotax svg .lane { font-variant: small-caps; letter-spacing: 0.05em; fill: var(--ax-muted); font-family: var(--ax-body); font-size: 11px; }
+.allotax svg .frame { fill: none; stroke: var(--ax-muted); stroke-width: 0.9; }
+.allotax svg .ref { stroke: var(--ax-muted); stroke-width: 1; stroke-dasharray: 2 3; fill: none; }
+.allotax svg .decade { stroke: var(--ax-hair); stroke-width: 0.8; }
+.allotax svg .contour { fill: none; stroke: var(--ax-ink); stroke-width: 0.7; stroke-opacity: 0.4; }
+.allotax svg .one { fill: var(--ax-one); }
+.allotax svg .two { fill: var(--ax-two); }
+.allotax svg .ax-title { font-family: var(--ax-serif); font-variant: small-caps; font-size: 14px; letter-spacing: 0.05em; }
+.allotax svg .ax-names text, .allotax svg .name { font-family: var(--ax-body); font-size: 10.5px; }
+.allotax svg :is(.ax-frame, .ax-contours, .ax-names, .ax-picked, .ax-hover) { pointer-events: none; }
+.allotax svg .mark { fill: none; stroke: var(--ax-mark); stroke-width: 1.8; }
+.allotax svg .outline { fill: none; stroke: var(--ax-ink); stroke-width: 1.2; }
+
+.allotax svg .row { cursor: pointer; transition: transform 140ms ease; }
+.allotax svg .row .hit { fill: transparent; }
+.allotax svg .row.lit .hit { fill: color-mix(in srgb, var(--ax-ink) 8%, transparent); }
+.allotax svg .row.one .bar { fill: color-mix(in srgb, var(--ax-one) 50%, var(--ax-page)); }
+.allotax svg .row.two .bar { fill: color-mix(in srgb, var(--ax-two) 50%, var(--ax-page)); }
+.allotax svg .row .name { font-size: 11.5px; }
+.allotax svg .row .pin { fill: none; }
+.allotax svg .row[aria-pressed="true"] .pin { fill: var(--ax-mark); }
+.allotax svg .row:focus:not(:focus-visible) { outline: none; }
+
+@media (prefers-reduced-motion: reduce) { .allotax svg .row { transition: none; } }
