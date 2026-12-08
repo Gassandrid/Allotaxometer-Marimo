@@ -2,3 +2,12 @@ __pycache__/
 .venv/
 __marimo__/
 dist/
+.ruff_cache/
+
+# agent files
+AGENTS.md
+CLAUDE.md
+TECHNICAL_DEBT.md
+.claude/
+.codex/
+.cursor/

@@ -1,15 +1,22 @@
 """Rank-turbulence divergence between two ranked systems (Dodds et al. 2023, EPJ Data Science 12:37).
 
-``compare`` merges two {type: count} systems into one ``Comparison``, ``rtd`` gives every
-type's contribution to D^R_alpha, and ``select`` evaluates an ``Allotax`` widget query.
+``read`` turns a file into a {type: count} system, ``compare`` merges two systems into one
+``Comparison``, ``rtd`` gives every type's contribution to D^R_alpha, and ``select`` evaluates
+an ``Allotax`` widget query.
 Ranks, limits and normalization follow the paper's Eqs. 7-12.
 """
 
 from __future__ import annotations
 
+import csv
+import io
+import json
+import re
+from collections import Counter
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Mapping
+from pathlib import Path
 
 import numpy as np
 from scipy.stats import rankdata
@@ -31,7 +38,7 @@ class Comparison:
     ranks: np.ndarray
 
     @classmethod
-    def of(cls, types, counts) -> "Comparison":
+    def of(cls, types, counts) -> Comparison:
         counts = np.asarray(counts, dtype=float)
         return cls(np.asarray(types), counts, rankdata(-counts, method="average", axis=1))
 
@@ -39,9 +46,22 @@ class Comparison:
     def present(self) -> np.ndarray:
         return self.counts > 0
 
-    def keep(self, mask) -> "Comparison":
+    def keep(self, mask) -> Comparison:
         """The same two systems restricted to some types, ranked again."""
         return Comparison.of(self.types[mask], self.counts[:, mask])
+
+
+# File suffix -> {type: count} from the file's bytes.
+READERS = {
+    ".json": lambda raw: {row["types"]: row["counts"] for row in json.loads(raw)},     # the allotaxonometer's own format
+    ".csv": lambda raw: {row[0]: float(row[1]) for row in list(csv.reader(io.StringIO(raw.decode())))[1:]},   # header row first
+    ".txt": lambda raw: Counter(re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*", raw.decode().lower())),        # text, counted by word
+}
+
+
+def read(name: str, raw: bytes) -> dict[str, float]:
+    """One system from a file's name and bytes: the format is its suffix, a key of ``READERS``."""
+    return READERS[Path(name).suffix.lower()](raw)
 
 
 def compare(a: Mapping[str, float], b: Mapping[str, float]) -> Comparison:

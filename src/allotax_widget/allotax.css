@@ -1,9 +1,10 @@
-/* Allotaxonograph. Override the --ax-* variables on .allotax to restyle it. */
+/* Allotaxonograph. Override the --ax-* variables on .allotax to restyle it. Ink, muted, hair and
+   page follow a Quartz page's --dark, --gray, --lightgray and --light when those are set. */
 .allotax {
-  --ax-ink: #303B49;
-  --ax-muted: #636670;
-  --ax-hair: #D6D1CA;
-  --ax-page: #F5F1EB;
+  --ax-ink: var(--dark, #303B49);
+  --ax-muted: var(--gray, #636670);
+  --ax-hair: var(--lightgray, #D6D1CA);
+  --ax-page: var(--light, #F5F1EB);
   --ax-one: #895E3B;      /* system 1 */
   --ax-two: #546C7F;      /* system 2 */
   --ax-mark: #CE9A43;     /* the selection */
